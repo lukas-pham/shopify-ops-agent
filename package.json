@@ -1,0 +1,28 @@
+{
+  "name": "shopify-ops-agent",
+  "private": true,
+  "type": "module",
+  "description": "Event-driven ops agent for Shopify: webhooks in, low-risk actions done automatically, risky ones queued for a person, everything logged.",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "start": "tsx src/server.ts",
+    "simulate": "tsx src/simulate.ts",
+    "build:playground": "esbuild src/playground.ts --bundle --format=iife --global-name=OpsPlayground --platform=browser --target=es2020 --minify --legal-comments=none --outfile=dist/ops-playground.js",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.14.0",
+    "express": "^4.21.2",
+    "zod": "^4.1.0"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/node": "^22.10.0",
+    "esbuild": "^0.25.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^3.2.0"
+  }
+}

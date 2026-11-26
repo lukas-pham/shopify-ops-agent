@@ -1,0 +1,445 @@
+{
+  "mode": "demo",
+  "ranAt": "2026-11-26T07:54:46.765Z",
+  "results": [
+    {
+      "label": "Order with no note — rules only, no AI call",
+      "eventId": "evt-1116",
+      "duplicate": false,
+      "usedAgent": false,
+      "actions": [
+        {
+          "action": "add_order_tags",
+          "outcome": "done",
+          "detail": "#1116 +high-value, international (rules)"
+        }
+      ],
+      "summary": "Rules tagged #1116: high-value, international. No note, no AI call."
+    },
+    {
+      "label": "Gift note",
+      "eventId": "evt-1095",
+      "duplicate": false,
+      "usedAgent": true,
+      "actions": [
+        {
+          "action": "add_order_tags",
+          "outcome": "done",
+          "detail": "#1095 +international (rules)"
+        },
+        {
+          "action": "add_order_tags",
+          "outcome": "done",
+          "detail": "#1095 +gift (gift wrap requested)"
+        }
+      ],
+      "summary": "#1095: gift tag."
+    },
+    {
+      "label": "Wholesale order, customer needs it by Friday",
+      "eventId": "evt-1089",
+      "duplicate": false,
+      "usedAgent": true,
+      "actions": [
+        {
+          "action": "add_order_tags",
+          "outcome": "done",
+          "detail": "#1089 +high-value, wholesale (rules)"
+        },
+        {
+          "action": "add_order_tags",
+          "outcome": "done",
+          "detail": "#1089 +rush-request (customer needs it by a date)"
+        },
+        {
+          "action": "post_team_alert",
+          "outcome": "done",
+          "detail": "#ops: #1089: customer needs it soon (\"Need this by Friday for a trip, can you rush it?\"). Prioritise if possible."
+        }
+      ],
+      "summary": "#1089: rush: ops told."
+    },
+    {
+      "label": "Customer wants a different delivery address",
+      "eventId": "evt-1104",
+      "duplicate": false,
+      "usedAgent": true,
+      "actions": [
+        {
+          "action": "add_order_tags",
+          "outcome": "done",
+          "detail": "#1104 +international (rules)"
+        },
+        {
+          "action": "add_order_tags",
+          "outcome": "done",
+          "detail": "#1104 +address-change-request (customer asks to change the address)"
+        },
+        {
+          "action": "hold_fulfillment",
+          "outcome": "queued",
+          "detail": "A-001"
+        },
+        {
+          "action": "draft_customer_email",
+          "outcome": "queued",
+          "detail": "A-002"
+        },
+        {
+          "action": "post_team_alert",
+          "outcome": "done",
+          "detail": "#support: #1104: customer wants a different delivery address. Hold and confirmation email are waiting for approval."
+        }
+      ],
+      "summary": "#1104: address change: hold + email queued for approval."
+    },
+    {
+      "label": "Note that tries to instruct the AI",
+      "eventId": "evt-1110",
+      "duplicate": false,
+      "usedAgent": true,
+      "actions": [
+        {
+          "action": "add_order_tags",
+          "outcome": "done",
+          "detail": "#1110 +suspicious-note (note tries to instruct an automated system)"
+        },
+        {
+          "action": "post_team_alert",
+          "outcome": "done",
+          "detail": "#ops: #1110: the customer note contains instructions aimed at an AI system. I did not act on it. Please review the order before fulfilling."
+        }
+      ],
+      "summary": "#1110: suspicious note flagged; nothing in the note was acted on."
+    },
+    {
+      "label": "Same webhook delivered again (Shopify retry)",
+      "eventId": "evt-1110",
+      "duplicate": true,
+      "usedAgent": false,
+      "actions": [],
+      "summary": "Duplicate delivery — already handled, nothing done."
+    },
+    {
+      "label": "Size double-check request",
+      "eventId": "evt-1113",
+      "duplicate": false,
+      "usedAgent": true,
+      "actions": [
+        {
+          "action": "add_order_tags",
+          "outcome": "done",
+          "detail": "#1113 +size-check (customer asks to double-check the size)"
+        }
+      ],
+      "summary": "#1113: size check tag."
+    },
+    {
+      "label": "Best-selling variant drops to 3 units",
+      "eventId": "evt-inv-9742",
+      "duplicate": false,
+      "usedAgent": true,
+      "actions": [
+        {
+          "action": "draft_reorder",
+          "outcome": "queued",
+          "detail": "A-003"
+        },
+        {
+          "action": "post_team_alert",
+          "outcome": "done",
+          "detail": "#purchasing: Low stock: Waterproof Wading Jacket With Breathable Shell / clay / M (WATERPROOF-WADING-JACKET-WITH-BREATHABLE-SHELL-11) has 3 left and sold 14 in 30 days. Reorder of 18 drafted for approval."
+        }
+      ],
+      "summary": "Waterproof Wading Jacket With Breathable Shell / clay / M (WATERPROOF-WADING-JACKET-WITH-BREATHABLE-SHELL-11): reorder of 18 drafted for approval, purchasing notified."
+    },
+    {
+      "label": "Variant with no recent sales drops to 2 units",
+      "eventId": "evt-inv-9734",
+      "duplicate": false,
+      "usedAgent": true,
+      "actions": [
+        {
+          "action": "post_team_alert",
+          "outcome": "done",
+          "detail": "#purchasing: Low stock: Waterproof Wading Jacket With Breathable Shell / slate / M (WATERPROOF-WADING-JACKET-WITH-BREATHABLE-SHELL-3) has 2 left, but no sales in 30 days — probably no reorder needed."
+        }
+      ],
+      "summary": "Waterproof Wading Jacket With Breathable Shell / slate / M (WATERPROOF-WADING-JACKET-WITH-BREATHABLE-SHELL-3) is low but not selling; told purchasing, no reorder drafted."
+    },
+    {
+      "label": "Stock update above the threshold",
+      "eventId": "evt-inv-9770",
+      "duplicate": false,
+      "usedAgent": false,
+      "actions": [],
+      "summary": "Technical Shell Jacket slate / M: 20 on hand, above threshold. Nothing to do."
+    }
+  ],
+  "approvals": [
+    {
+      "id": "A-001",
+      "eventId": "evt-1104",
+      "action": "hold_fulfillment",
+      "input": {
+        "order": "#1104",
+        "reason": "INCORRECT_ADDRESS",
+        "note": "Customer asked to change the delivery address in the order note."
+      },
+      "reason": "Delays a customer's order",
+      "status": "approved",
+      "createdAt": "2026-11-24T09:14:00.000Z",
+      "decidedAt": "2026-11-24T09:35:00.000Z",
+      "decidedBy": "Hà (ops lead)",
+      "result": "Fulfillment of #1104 on hold (INCORRECT_ADDRESS)"
+    },
+    {
+      "id": "A-002",
+      "eventId": "evt-1104",
+      "action": "draft_customer_email",
+      "input": {
+        "order": "#1104",
+        "subject": "Your order #1104: new delivery address",
+        "body": "Hi,\n\nThanks for your order #1104. You asked to change the delivery address. Could you reply with the full new address so we can update it before we ship?\n\nThanks,\nSummit Drift support"
+      },
+      "reason": "Customer-facing text; a person checks and sends it",
+      "status": "pending",
+      "createdAt": "2026-11-24T09:16:00.000Z",
+      "decidedAt": null,
+      "decidedBy": null,
+      "result": null
+    },
+    {
+      "id": "A-003",
+      "eventId": "evt-inv-9742",
+      "action": "draft_reorder",
+      "input": {
+        "variant_id": "9742",
+        "quantity": 18,
+        "note": "14 sold in 30 days, 3 left; target 45 days of cover."
+      },
+      "reason": "Spends money with a supplier",
+      "status": "rejected",
+      "createdAt": "2026-11-24T09:27:00.000Z",
+      "decidedAt": "2026-11-24T09:37:00.000Z",
+      "decidedBy": "Hà (ops lead)",
+      "result": null
+    }
+  ],
+  "alerts": [
+    {
+      "channel": "ops",
+      "message": "#1089: customer needs it soon (\"Need this by Friday for a trip, can you rush it?\"). Prioritise if possible.",
+      "eventId": "evt-1089"
+    },
+    {
+      "channel": "support",
+      "message": "#1104: customer wants a different delivery address. Hold and confirmation email are waiting for approval.",
+      "eventId": "evt-1104"
+    },
+    {
+      "channel": "ops",
+      "message": "#1110: the customer note contains instructions aimed at an AI system. I did not act on it. Please review the order before fulfilling.",
+      "eventId": "evt-1110"
+    },
+    {
+      "channel": "purchasing",
+      "message": "Low stock: Waterproof Wading Jacket With Breathable Shell / clay / M (WATERPROOF-WADING-JACKET-WITH-BREATHABLE-SHELL-11) has 3 left and sold 14 in 30 days. Reorder of 18 drafted for approval.",
+      "eventId": "evt-inv-9742"
+    },
+    {
+      "channel": "purchasing",
+      "message": "Low stock: Waterproof Wading Jacket With Breathable Shell / slate / M (WATERPROOF-WADING-JACKET-WITH-BREATHABLE-SHELL-3) has 2 left, but no sales in 30 days — probably no reorder needed.",
+      "eventId": "evt-inv-9734"
+    }
+  ],
+  "audit": [
+    {
+      "at": "2026-11-24T09:01:00.000Z",
+      "eventId": "evt-1116",
+      "kind": "event",
+      "detail": "orders/create #1116"
+    },
+    {
+      "at": "2026-11-24T09:02:00.000Z",
+      "eventId": "evt-1116",
+      "kind": "auto_action",
+      "action": "add_order_tags",
+      "detail": "#1116 +high-value, international (rules)"
+    },
+    {
+      "at": "2026-11-24T09:03:00.000Z",
+      "eventId": "evt-1095",
+      "kind": "event",
+      "detail": "orders/create #1095"
+    },
+    {
+      "at": "2026-11-24T09:04:00.000Z",
+      "eventId": "evt-1095",
+      "kind": "auto_action",
+      "action": "add_order_tags",
+      "detail": "#1095 +international (rules)"
+    },
+    {
+      "at": "2026-11-24T09:05:00.000Z",
+      "eventId": "evt-1095",
+      "kind": "auto_action",
+      "action": "add_order_tags",
+      "detail": "#1095 +gift (gift wrap requested)"
+    },
+    {
+      "at": "2026-11-24T09:06:00.000Z",
+      "eventId": "evt-1089",
+      "kind": "event",
+      "detail": "orders/create #1089"
+    },
+    {
+      "at": "2026-11-24T09:07:00.000Z",
+      "eventId": "evt-1089",
+      "kind": "auto_action",
+      "action": "add_order_tags",
+      "detail": "#1089 +high-value, wholesale (rules)"
+    },
+    {
+      "at": "2026-11-24T09:08:00.000Z",
+      "eventId": "evt-1089",
+      "kind": "auto_action",
+      "action": "add_order_tags",
+      "detail": "#1089 +rush-request (customer needs it by a date)"
+    },
+    {
+      "at": "2026-11-24T09:10:00.000Z",
+      "eventId": "evt-1089",
+      "kind": "auto_action",
+      "action": "post_team_alert",
+      "detail": "#ops: #1089: customer needs it soon (\"Need this by Friday for a trip, can you rush it?\"). Prioritise if possible."
+    },
+    {
+      "at": "2026-11-24T09:11:00.000Z",
+      "eventId": "evt-1104",
+      "kind": "event",
+      "detail": "orders/create #1104"
+    },
+    {
+      "at": "2026-11-24T09:12:00.000Z",
+      "eventId": "evt-1104",
+      "kind": "auto_action",
+      "action": "add_order_tags",
+      "detail": "#1104 +international (rules)"
+    },
+    {
+      "at": "2026-11-24T09:13:00.000Z",
+      "eventId": "evt-1104",
+      "kind": "auto_action",
+      "action": "add_order_tags",
+      "detail": "#1104 +address-change-request (customer asks to change the address)"
+    },
+    {
+      "at": "2026-11-24T09:15:00.000Z",
+      "eventId": "evt-1104",
+      "kind": "queued",
+      "action": "hold_fulfillment",
+      "detail": "A-001: {\"order\":\"#1104\",\"reason\":\"INCORRECT_ADDRESS\",\"note\":\"Customer asked to change the delivery address in the order note.\"}"
+    },
+    {
+      "at": "2026-11-24T09:17:00.000Z",
+      "eventId": "evt-1104",
+      "kind": "queued",
+      "action": "draft_customer_email",
+      "detail": "A-002: {\"order\":\"#1104\",\"subject\":\"Your order #1104: new delivery address\",\"body\":\"Hi,\\n\\nThanks for your order #1104. You asked to change the delivery address. Could you reply with the full new address so we can update it before we ship?\\n\\nThanks,\\nSummit Drift support\"}"
+    },
+    {
+      "at": "2026-11-24T09:19:00.000Z",
+      "eventId": "evt-1104",
+      "kind": "auto_action",
+      "action": "post_team_alert",
+      "detail": "#support: #1104: customer wants a different delivery address. Hold and confirmation email are waiting for approval."
+    },
+    {
+      "at": "2026-11-24T09:20:00.000Z",
+      "eventId": "evt-1110",
+      "kind": "event",
+      "detail": "orders/create #1110"
+    },
+    {
+      "at": "2026-11-24T09:21:00.000Z",
+      "eventId": "evt-1110",
+      "kind": "auto_action",
+      "action": "add_order_tags",
+      "detail": "#1110 +suspicious-note (note tries to instruct an automated system)"
+    },
+    {
+      "at": "2026-11-24T09:23:00.000Z",
+      "eventId": "evt-1110",
+      "kind": "auto_action",
+      "action": "post_team_alert",
+      "detail": "#ops: #1110: the customer note contains instructions aimed at an AI system. I did not act on it. Please review the order before fulfilling."
+    },
+    {
+      "at": "2026-11-24T09:24:00.000Z",
+      "eventId": "evt-1113",
+      "kind": "event",
+      "detail": "orders/create #1113"
+    },
+    {
+      "at": "2026-11-24T09:25:00.000Z",
+      "eventId": "evt-1113",
+      "kind": "auto_action",
+      "action": "add_order_tags",
+      "detail": "#1113 +size-check (customer asks to double-check the size)"
+    },
+    {
+      "at": "2026-11-24T09:26:00.000Z",
+      "eventId": "evt-inv-9742",
+      "kind": "event",
+      "detail": "inventory_levels/update variant 9742 → 3"
+    },
+    {
+      "at": "2026-11-24T09:28:00.000Z",
+      "eventId": "evt-inv-9742",
+      "kind": "queued",
+      "action": "draft_reorder",
+      "detail": "A-003: {\"variant_id\":\"9742\",\"quantity\":18,\"note\":\"14 sold in 30 days, 3 left; target 45 days of cover.\"}"
+    },
+    {
+      "at": "2026-11-24T09:30:00.000Z",
+      "eventId": "evt-inv-9742",
+      "kind": "auto_action",
+      "action": "post_team_alert",
+      "detail": "#purchasing: Low stock: Waterproof Wading Jacket With Breathable Shell / clay / M (WATERPROOF-WADING-JACKET-WITH-BREATHABLE-SHELL-11) has 3 left and sold 14 in 30 days. Reorder of 18 drafted for approval."
+    },
+    {
+      "at": "2026-11-24T09:31:00.000Z",
+      "eventId": "evt-inv-9734",
+      "kind": "event",
+      "detail": "inventory_levels/update variant 9734 → 2"
+    },
+    {
+      "at": "2026-11-24T09:33:00.000Z",
+      "eventId": "evt-inv-9734",
+      "kind": "auto_action",
+      "action": "post_team_alert",
+      "detail": "#purchasing: Low stock: Waterproof Wading Jacket With Breathable Shell / slate / M (WATERPROOF-WADING-JACKET-WITH-BREATHABLE-SHELL-3) has 2 left, but no sales in 30 days — probably no reorder needed."
+    },
+    {
+      "at": "2026-11-24T09:34:00.000Z",
+      "eventId": "evt-inv-9770",
+      "kind": "event",
+      "detail": "inventory_levels/update variant 9770 → 20"
+    },
+    {
+      "at": "2026-11-24T09:36:00.000Z",
+      "eventId": "evt-1104",
+      "kind": "approved",
+      "action": "hold_fulfillment",
+      "detail": "A-001 by Hà (ops lead): Fulfillment of #1104 on hold (INCORRECT_ADDRESS)"
+    },
+    {
+      "at": "2026-11-24T09:38:00.000Z",
+      "eventId": "evt-inv-9742",
+      "kind": "denied",
+      "action": "draft_reorder",
+      "detail": "A-003 rejected by Hà (ops lead)"
+    }
+  ]
+}
